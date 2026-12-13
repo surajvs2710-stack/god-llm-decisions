@@ -5,7 +5,7 @@ GOD-LEVEL DECISION ENGINE
 Fuses two System-1 decision models into one verdict:
 
   1. LAYA  (local, open-source, Apache 2.0) — Convai Innovations
-     Runs on this VM's CPU in float32. Zero marginal cost.
+     Runs on CPU in float32. Zero marginal cost.
   2. JEV   (TypeSafe AI commercial API, jev-latest -> jev-1.13.0)
      POST https://api.typesafe.ai/v1/systemone, $0.042 / 1M input tokens.
 
@@ -256,7 +256,7 @@ def adjudicate(state, question, laya_ans, jev_ans):
         r = subprocess.run(
             ["ollama", "run", "dolphin-phi:2.7b", prompt],
             capture_output=True, text=True, timeout=180,
-            env={**os.environ, "PATH": os.path.expanduser("~/workspace/ollama/bin") + ":" + os.environ.get("PATH", "")},
+            env={**os.environ, "PATH": os.environ.get("OLLAMA_BIN_DIR","") + ":" + os.environ.get("PATH", "")},
         )
         txt = r.stdout.strip()
         start, end = txt.find("{"), txt.rfind("}")

@@ -1,0 +1,10 @@
+# GOD-LLM Decisions
+> Fuses two System-1 decision models (local open-source Laya + TypeSafe AI's Jev API) into one auditable verdict for typed choice/score/noul questions, with confidence-weighted fusion, disagreement escalation to a local Ollama adjudicator, and append-only JSON decision records.
+
+Author: Suraj Singh. Own code: Apache-2.0. Third-party models/services are not included: Laya (Convai Innovations), Jev (TypeSafe AI), Ollama.
+
+## Key files
+- god_decide.py: engine — backends, fusion, adjudication, CLI (demo / decide / status)
+- examples/questions.json: sample typed question set
+- requirements.txt: laya, typesafe-sdk, torch
+- docs/ARCHITECTURE.md: design and data flow

@@ -145,7 +145,7 @@ Certificates are append-only. (Cryptographic hash-chaining is on the roadmap —
 ### 1. Clone & install
 
 ```bash
-git clone https://github.com/<you>/god-llm-decisions.git
+git clone https://github.com/surajvs2710-stack/god-llm-decisions.git
 cd god-llm-decisions
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
@@ -258,7 +258,7 @@ god-llm-decisions/
 
 ## 📄 License
 
-MIT — see [LICENSE](LICENSE). Laya itself is Apache 2.0 (Convai Innovations); Jev is a commercial TypeSafe AI service with its own terms.
+Apache-2.0 for the code in this repository — see [LICENSE](LICENSE). Laya itself is Apache 2.0 (Convai Innovations); Jev is a commercial TypeSafe AI service with its own terms. Neither third-party model/service is included in or relicensed by this repository.
 
 ---
 

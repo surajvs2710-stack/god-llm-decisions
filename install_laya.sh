@@ -1,14 +1,10 @@
 #!/bin/bash
-cd ~/workspace/decision-engine
-export HF_HOME=~/workspace/decision-engine/hf_cache
-export TMPDIR=~/workspace/decision-engine/pip_tmp
-export PIP_NO_CACHE_DIR=1
+set -e
+cd "$(dirname "$0")"
+export HF_HOME="${HF_HOME:-$PWD/hf_cache}"
+export TMPDIR="${TMPDIR:-$PWD/pip_tmp}"
+mkdir -p "$HF_HOME" "$TMPDIR"
 python3 -m venv venv
 source venv/bin/activate
-echo "[$(date +%T)] Installing torch from PyPI..."
-pip install torch || { echo "TORCH FAILED"; exit 1; }
-echo "[$(date +%T)] Installing laya..."
-pip install laya || { echo "LAYA FAILED"; exit 1; }
-echo "[$(date +%T)] Installing typesafe-sdk..."
-pip install typesafe-sdk || { echo "TYPESAFE FAILED"; exit 1; }
-echo "[$(date +%T)] INSTALL DONE"
+pip install -r requirements.txt
+echo "INSTALL DONE"
